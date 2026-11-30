@@ -1,0 +1,1404 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>《投资的艺术》课程笔记 · 第一课 / 第二课</title>
+<style>
+:root{
+  --bg:#fbfaf7;
+  --paper:#ffffff;
+  --ink:#16191d;
+  --ink2:#3c434d;
+  --muted:#767d89;
+  --line:#e6e2d9;
+  --line2:#f1eee7;
+  --pine:#1f3a34;
+  --pine2:#2f5d50;
+  --pine-bg:#eef3f0;
+  --terra:#b0522c;
+  --terra-bg:#f9efe9;
+  --gold:#a8863f;
+  --up:#bf3a2b;
+  --down:#1c7a58;
+  --shadow:0 1px 2px rgba(22,25,29,.04), 0 10px 30px -18px rgba(22,25,29,.22);
+  --serif:Georgia,"Songti SC","Noto Serif SC","SimSun",serif;
+  --sans:"PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
+  --mono:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--ink2);
+  font-family:var(--sans);font-size:15.5px;line-height:1.8;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4{font-family:var(--serif);color:var(--ink);font-weight:600;line-height:1.35;margin:0}
+p{margin:0 0 14px}
+a{color:var(--pine2);text-decoration:none}
+strong{color:var(--ink);font-weight:600}
+em{font-style:normal;background:linear-gradient(transparent 62%, #f2e6c9 62%);padding:0 2px}
+
+/* ---------- progress ---------- */
+#progress{position:fixed;top:0;left:0;height:3px;width:100%;z-index:60;background:transparent}
+#progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pine2),var(--gold));transition:width .1s linear}
+
+/* ---------- sidebar ---------- */
+.sidebar{
+  position:fixed;top:0;left:0;bottom:0;width:272px;background:var(--paper);
+  border-right:1px solid var(--line);padding:26px 0 20px;overflow-y:auto;z-index:50;
+}
+.sidebar::-webkit-scrollbar{width:6px}
+.sidebar::-webkit-scrollbar-thumb{background:#dcd8cf;border-radius:3px}
+.brand{padding:0 24px 18px;border-bottom:1px solid var(--line2);margin-bottom:14px}
+.brand b{display:block;font-family:var(--serif);font-size:19px;color:var(--ink);letter-spacing:.5px}
+.brand span{display:block;font-size:11.5px;color:var(--muted);letter-spacing:2.4px;margin-top:4px}
+.nav-label{
+  padding:16px 24px 6px;font-size:11px;letter-spacing:1.6px;color:#a6a29a;
+  text-transform:uppercase;font-weight:600;
+}
+.sidebar nav a{
+  display:block;padding:6px 24px 6px 24px;font-size:13.6px;color:#5b626c;
+  border-left:2px solid transparent;transition:.15s;
+}
+.sidebar nav a:hover{color:var(--pine);background:#faf9f5}
+.sidebar nav a.on{color:var(--pine);border-left-color:var(--terra);background:var(--pine-bg);font-weight:600}
+.sidebar nav a.sub{padding-left:38px;font-size:12.9px;color:#7c838d}
+.side-foot{padding:20px 24px 0;margin-top:18px;border-top:1px solid var(--line2);font-size:11.5px;color:#9a968e;line-height:1.7}
+
+/* ---------- main ---------- */
+main{margin-left:272px;padding:0 0 80px}
+.wrap{max-width:900px;margin:0 auto;padding:0 40px}
+
+.hero{padding:72px 0 40px;border-bottom:1px solid var(--line)}
+.kicker{font-size:12px;letter-spacing:3px;color:var(--gold);text-transform:uppercase;font-weight:600;margin-bottom:18px}
+.hero h1{font-size:44px;letter-spacing:-.5px;margin-bottom:10px}
+.hero h1 small{display:block;font-size:17px;color:var(--muted);font-family:var(--sans);font-weight:400;letter-spacing:0;margin-top:14px;line-height:1.7}
+.hero .lead{font-size:16.5px;color:#4b525c;max-width:720px;margin-top:22px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.chip{
+  font-size:12px;padding:4px 11px;border-radius:20px;background:#f4f1ea;
+  color:#6c6a63;border:1px solid var(--line);
+}
+.chip.solid{background:var(--pine);color:#f2f7f4;border-color:var(--pine)}
+
+section{padding-top:56px}
+h2{font-size:27px;margin-bottom:6px;scroll-margin-top:24px}
+.h2num{
+  display:inline-block;font-family:var(--sans);font-size:11.5px;color:var(--terra);
+  letter-spacing:2px;font-weight:700;margin-bottom:10px;
+}
+.h2sub{color:var(--muted);font-size:14px;margin:0 0 26px;padding-bottom:18px;border-bottom:1px solid var(--line2)}
+h3{font-size:19px;margin:34px 0 12px;scroll-margin-top:24px}
+h4{font-size:15.5px;margin:22px 0 8px;color:var(--pine)}
+.eyebrow{font-size:12px;letter-spacing:1.4px;color:#9a968e;font-weight:600;margin-bottom:8px}
+
+/* ---------- blocks ---------- */
+.card{
+  background:var(--paper);border:1px solid var(--line);border-radius:10px;
+  padding:22px 24px;box-shadow:var(--shadow);margin:18px 0;
+}
+.card.tight{padding:16px 20px}
+.card > :last-child{margin-bottom:0}
+
+.quote{
+  border-left:3px solid var(--terra);background:linear-gradient(90deg,var(--terra-bg),#fdfbf9);
+  padding:18px 22px;border-radius:0 8px 8px 0;margin:22px 0;
+  font-family:var(--serif);font-size:17px;line-height:1.75;color:#2a2f36;
+}
+.quote b{color:var(--terra);font-weight:600}
+.quote .who{display:block;font-family:var(--sans);font-size:12px;color:#9a8f86;margin-top:10px;letter-spacing:.5px}
+
+.formula{
+  background:var(--pine);color:#eaf2ee;border-radius:10px;padding:24px 26px;margin:22px 0;
+  font-family:var(--mono);font-size:14.5px;line-height:2;overflow-x:auto;
+}
+.formula .lbl{display:block;font-family:var(--sans);font-size:11.5px;letter-spacing:2px;color:#8fb3a6;margin-bottom:10px}
+.formula b{color:#fff}
+.formula .dim{color:#9dbfb2}
+
+.grid{display:grid;gap:14px;margin:18px 0}
+.g2{grid-template-columns:1fr 1fr}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+
+.mini{
+  background:var(--paper);border:1px solid var(--line);border-radius:9px;padding:16px 18px;
+}
+.mini h5{margin:0 0 6px;font-family:var(--serif);font-size:15.5px;color:var(--ink)}
+.mini p{margin:0;font-size:13.6px;color:#5d646e;line-height:1.7}
+.mini .n{font-family:var(--mono);font-size:11px;color:var(--gold);letter-spacing:1px}
+
+table{width:100%;border-collapse:collapse;margin:18px 0;font-size:13.8px;background:var(--paper)}
+.tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;margin:18px 0;box-shadow:var(--shadow)}
+.tblwrap table{margin:0;min-width:560px}
+th{
+  text-align:left;background:#f7f5f0;color:var(--ink);font-weight:600;
+  padding:11px 14px;border-bottom:1px solid var(--line);font-size:13px;white-space:nowrap;
+}
+td{padding:11px 14px;border-bottom:1px solid var(--line2);vertical-align:top;color:#4c535d}
+tr:last-child td{border-bottom:0}
+tbody tr:hover{background:#fcfbf8}
+td.num{font-family:var(--mono);font-size:13px;white-space:nowrap}
+.up{color:var(--up);font-weight:600}
+.down{color:var(--down);font-weight:600}
+
+.timeline{position:relative;margin:24px 0 8px;padding-left:26px}
+.timeline::before{content:"";position:absolute;left:6px;top:6px;bottom:6px;width:1.5px;background:linear-gradient(var(--line),#d8d3c8)}
+.tl{position:relative;padding:0 0 22px}
+.tl::before{
+  content:"";position:absolute;left:-24px;top:7px;width:9px;height:9px;border-radius:50%;
+  background:#fff;border:2px solid var(--pine2);
+}
+.tl.hi::before{background:var(--terra);border-color:var(--terra)}
+.tl .d{font-family:var(--mono);font-size:12px;color:var(--gold);letter-spacing:.5px}
+.tl .t{font-family:var(--serif);font-size:16px;color:var(--ink);margin:2px 0 4px}
+.tl .b{font-size:13.8px;color:#5b626c;margin:0}
+
+.pill{display:inline-block;font-size:11.5px;padding:2px 9px;border-radius:4px;background:var(--pine-bg);color:var(--pine2);margin-right:6px;font-weight:600}
+.pill.warn{background:var(--terra-bg);color:var(--terra)}
+.pill.gray{background:#f3f1ec;color:#78756e}
+
+details{
+  border:1px solid var(--line);border-radius:9px;background:var(--paper);margin:16px 0;
+  padding:0 18px;
+}
+details[open]{padding-bottom:12px}
+summary{
+  cursor:pointer;padding:14px 0;font-family:var(--serif);font-size:15.5px;color:var(--pine);
+  font-weight:600;list-style:none;
+}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"＋ ";color:var(--terra);font-family:var(--sans)}
+details[open] summary::before{content:"－ "}
+details p,details ul{font-size:14px}
+
+ul,ol{margin:0 0 14px;padding-left:22px}
+li{margin:5px 0}
+li::marker{color:#b3ada1}
+.tick{list-style:none;padding-left:0}
+.tick li{position:relative;padding-left:24px;margin:8px 0}
+.tick li::before{
+  content:"✓";position:absolute;left:0;top:0;color:var(--pine2);font-size:13px;font-weight:700;
+}
+
+.note{font-size:12.6px;color:#8d8981;line-height:1.7;margin-top:10px}
+.hr{height:1px;background:var(--line2);margin:38px 0}
+
+/* lesson head */
+.lesson-head{
+  margin-top:56px;padding:34px 0 26px;border-top:3px solid var(--pine);
+}
+.lesson-head .no{font-family:var(--mono);font-size:12px;color:var(--terra);letter-spacing:2px;font-weight:600}
+.lesson-head h2{font-size:34px;margin:10px 0 8px}
+.lesson-head .meta{display:flex;flex-wrap:wrap;gap:16px;font-size:12.5px;color:var(--muted);margin-top:10px}
+.lesson-head .meta span::before{content:"·";margin-right:6px;color:#c8c3b8}
+.lesson-head .meta span:first-child::before{content:"";margin:0}
+
+/* practice */
+.practice{background:#fdfcf8;border:1px dashed #dcd5c5;border-radius:10px;padding:20px 22px;margin:22px 0}
+.practice .eyebrow{color:var(--gold)}
+.practice ul{margin-bottom:0}
+
+.checklist{list-style:none;padding:0;margin:14px 0}
+.checklist li{position:relative;padding:0;margin:0;border-bottom:1px solid var(--line2)}
+.checklist label{display:flex;gap:11px;align-items:flex-start;padding:10px 0;cursor:pointer;font-size:14.2px;color:#4c535d}
+.checklist input{margin-top:5px;accent-color:var(--pine2);width:15px;height:15px;flex:0 0 auto}
+.checklist input:checked + span{color:#a5a29a;text-decoration:line-through}
+
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:20px 0}
+.kpi{background:var(--paper);border:1px solid var(--line);border-radius:9px;padding:14px 16px}
+.kpi .v{font-family:var(--mono);font-size:20px;color:var(--ink);letter-spacing:-.5px}
+.kpi .k{font-size:11.8px;color:var(--muted);margin-top:3px}
+
+footer{
+  margin-top:70px;padding:26px 0 0;border-top:1px solid var(--line);
+  font-size:12.2px;color:#948f86;line-height:1.8;
+}
+
+.menu-btn{
+  display:none;position:fixed;top:14px;left:14px;z-index:70;width:40px;height:40px;
+  border-radius:8px;border:1px solid var(--line);background:var(--paper);color:var(--pine);
+  font-size:16px;cursor:pointer;box-shadow:var(--shadow);
+}
+
+@media (max-width:1020px){
+  .sidebar{transform:translateX(-100%);transition:transform .25s;box-shadow:0 0 40px rgba(0,0,0,.08)}
+  .sidebar.open{transform:none}
+  main{margin-left:0}
+  .menu-btn{display:block}
+  .wrap{padding:0 22px}
+  .hero{padding-top:64px}
+  .hero h1{font-size:33px}
+  .g2,.g3,.g4,.kpis{grid-template-columns:1fr 1fr}
+  .lesson-head h2{font-size:26px}
+}
+@media (max-width:640px){
+  .g2,.g3,.g4,.kpis{grid-template-columns:1fr}
+  .hero h1{font-size:28px}
+  h2{font-size:23px}
+}
+
+@media print{
+  .sidebar,.menu-btn,#progress{display:none}
+  main{margin:0}
+  body{background:#fff;font-size:11pt}
+  .card,.tblwrap{box-shadow:none;break-inside:avoid}
+  section{padding-top:26px}
+  details{page-break-inside:avoid}
+  details:not([open]) > *:not(summary){display:block}
+}
+</style>
+</head>
+<body>
+
+<div id="progress"><i></i></div>
+<button class="menu-btn" id="menuBtn" aria-label="目录">☰</button>
+
+<aside class="sidebar" id="sidebar">
+  <div class="brand">
+    <b>投资的艺术</b>
+    <span>COURSE NOTES</span>
+  </div>
+  <nav id="nav">
+    <div class="nav-label">总览</div>
+    <a href="#overview">课程与主线</a>
+    <a href="#map">十课地图</a>
+
+    <div class="nav-label">第一课 · 利润为什么不等于收益</div>
+    <a href="#l1-hook">1.1 一个利润数字不够用</a>
+    <a href="#l1-formula" class="sub">定价三变量</a>
+    <a href="#l1-moutai">1.2 茅台：3000 元目标价拆解</a>
+    <a href="#l1-cash">1.3 分子端：利润 ≠ 现金</a>
+    <a href="#l1-capex" class="sub">AI 资本开支链条</a>
+    <a href="#l1-haidilao">1.4 海底捞：关店为什么涨</a>
+    <a href="#l1-discount">1.5 分母端：时间与风险</a>
+    <a href="#l1-drill">1.6 消息归类练习</a>
+    <a href="#l1-take">1.7 本课结论</a>
+
+    <div class="nav-label">第二课 · 利好来了定价什么</div>
+    <a href="#l2-hook">2.1 一句话与判断卡</a>
+    <a href="#l2-lens">2.2 三个观察角度</a>
+    <a href="#l2-steps">2.3 四步阅读法与三条底线</a>
+    <a href="#l2-tencent">2.4 腾讯：三段走势的定价史</a>
+    <a href="#l2-ruler">2.5 预期差五把尺子</a>
+    <a href="#l2-hengrui">2.6 恒瑞：125 亿美元拆开看</a>
+    <a href="#l2-exit" class="sub">跟进去之后什么时候走</a>
+    <a href="#l2-types">2.7 利好类型与操作清单</a>
+    <a href="#l2-take">2.8 本课结论</a>
+
+    <div class="nav-label">工具与索引</div>
+    <a href="#toolkit">判断卡与清单</a>
+    <a href="#dictionary">术语表</a>
+    <a href="#next">后续课程</a>
+  </nav>
+  <div class="side-foot">
+    第一阶段共 10 课<br>
+    已收录 2 课 · 持续更新<br>
+    笔记口径以课件数字为准
+  </div>
+</aside>
+
+<main>
+<div class="wrap">
+
+<!-- ================= HERO ================= -->
+<header class="hero" id="overview">
+  <div class="kicker">投资的艺术 · 第一阶段</div>
+  <h1>视频课笔记
+    <small>第一课《公司赚钱，为什么股东未必赚钱》　·　第二课《利好来了，市场究竟在给什么定价》</small>
+  </h1>
+  <p class="lead">
+    两节课其实在讲同一件事：<strong>股价是一个被拆开的分数</strong>。分子是公司未来能落到股东口袋里的现金，分母是市场愿意为这份现金等待多久、承担多少不确定性。
+    第一课教你把这个分数拆开，第二课教你判断一条消息正在改动分数的哪一半。
+  </p>
+  <div class="chips">
+    <span class="chip solid">2 节课 / 约 165 分钟</span>
+    <span class="chip">原书第 5—17 页</span>
+    <span class="chip">案例：茅台 · 海底捞 · 腾讯 · 恒瑞 · 三生 · 信达</span>
+    <span class="chip">工具：判断卡 · 五把尺子 · 四条清单</span>
+  </div>
+</header>
+
+<!-- ================= 主线 ================= -->
+<section id="mainline">
+  <div class="h2num">OVERVIEW</div>
+  <h2>两课合起来的一条主线</h2>
+  <p class="h2sub">同一个公式，两种练法：先把分数拆开，再判断消息落在哪一半。</p>
+
+  <div class="formula">
+    <span class="lbl">PRICING FRAMEWORK</span>
+    股价 <b>=</b> 未来自由现金流 <span class="dim">（分子：盈利）</span><br>
+    <span class="dim">　　　　÷</span> 折现率 <b>=</b> 无风险利率 <b>+</b> 资金成本 <b>+</b> 风险补偿 <span class="dim">（分母：估值）</span><br><br>
+    <span class="dim">任何一条消息到手，先问：它动的是分子，还是分母？</span>
+  </div>
+
+  <div class="grid g2">
+    <div class="mini">
+      <div class="n">LESSON 01</div>
+      <h5>把分数拆开看</h5>
+      <p>3000 元的目标价里，多少来自盈利、多少来自估值？利润 40 块的小店，为什么现金流是 −20？关店为什么反而涨？——练的是<strong>结构感</strong>。</p>
+    </div>
+    <div class="mini">
+      <div class="n">LESSON 02</div>
+      <h5>把消息放进结构里</h5>
+      <p>腾讯三次转向、恒瑞 125 亿美元、三生与信达同一天的两个结局——练的是<strong>流程感</strong>：事实 → 路径 → 原预期 → 验证日 → 动作。</p>
+    </div>
+  </div>
+
+  <div class="quote">
+    市场定价的不是消息好不好，而是它<strong>比原来想的好多少</strong>，以及这份好在<strong>什么时候、什么条件下</strong>能变成真实的利润。
+    <span class="who">第二课核心句 · 建议原样背下来</span>
+  </div>
+
+  <p class="note">笔记说明：文中数字取自课堂讲述与第二课课件（行情截至 2026/11/19），部分为讲师口径的四舍五入；所有"门槛"（如 20%、3 倍、10 倍）均为课堂示范刻度，用于练习方法，不是统计规律。</p>
+</section>
+
+<!-- ================= 课程地图 ================= -->
+<section id="map">
+  <div class="h2num">CURRICULUM</div>
+  <h2>十课地图</h2>
+  <p class="h2sub">第一阶段计划 10 节，按"定价 → 消息 → 行业 → 组合"的顺序推进；本页随课程更新。</p>
+
+  <div class="tblwrap">
+    <table>
+      <thead>
+        <tr><th style="width:64px">课次</th><th>主题</th><th>核心问题</th><th style="width:88px">状态</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="num">01</td>
+          <td><strong>公司赚钱，为什么股东未必赚钱</strong></td>
+          <td>盈利、利率、风险补偿如何共同决定股价</td>
+          <td><span class="pill">已收录</span></td>
+        </tr>
+        <tr>
+          <td class="num">02</td>
+          <td><strong>利好来了，市场究竟在给什么定价</strong></td>
+          <td>一条消息如何走完事实→路径→预期→验证→动作</td>
+          <td><span class="pill">已收录</span></td>
+        </tr>
+        <tr>
+          <td class="num">03</td>
+          <td>增长和通胀怎样影响不同行业的利润</td>
+          <td>同一宏观变量，为什么对行业是相反的</td>
+          <td><span class="pill gray">待更新</span></td>
+        </tr>
+        <tr><td class="num">04</td><td>—</td><td>—</td><td><span class="pill gray">待更新</span></td></tr>
+        <tr><td class="num">05</td><td>—</td><td>—</td><td><span class="pill gray">待更新</span></td></tr>
+        <tr><td class="num">06</td><td>—</td><td>—</td><td><span class="pill gray">待更新</span></td></tr>
+        <tr><td class="num">07</td><td>—</td><td>—</td><td><span class="pill gray">待更新</span></td></tr>
+        <tr><td class="num">08</td><td>—</td><td>—</td><td><span class="pill gray">待更新</span></td></tr>
+        <tr><td class="num">09</td><td>—</td><td>—</td><td><span class="pill gray">待更新</span></td></tr>
+        <tr><td class="num">10</td><td>—</td><td>—</td><td><span class="pill gray">待更新</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ======================= LESSON 1 ======================= -->
+<div class="lesson-head" id="lesson1">
+  <div class="no">LESSON 01</div>
+  <h2>公司赚钱，为什么股东未必赚钱</h2>
+  <div class="meta">
+    <span>原书第 5—17 页</span>
+    <span>约 75 分钟</span>
+    <span>案例：贵州茅台 · 海底捞</span>
+    <span>关键词：目标价拆解 / 现金流质量 / 线性外推</span>
+  </div>
+</div>
+
+<section id="l1-hook">
+  <div class="h2num">1.1</div>
+  <h2>一个利润数字，不足以做决定</h2>
+  <p class="h2sub">开篇的问题：券商研报说这家龙头明年利润增长 12.4%，你买不买？</p>
+
+  <p>课上的回答是：这个问题<strong>信息不够，无法回答</strong>。因为利润增长本身不决定股价，决定股价的是另外两件事——</p>
+  <ul class="tick">
+    <li>这份增长，<strong>市场原来预期了多少</strong>？如果大家都已经预期增长 20%，12.4% 就是不及预期。</li>
+    <li>这份增长，<strong>现在的价格已经付了多少钱</strong>？同样一套房子，800 万买和 1600 万买，结局完全不同。</li>
+  </ul>
+
+  <p>所以利润是"事实"，但股价交易的是"事实与预期的差"。同样的数字，在不同的股价、不同的预期之下，含义会完全反过来。这就是第一课要拆开的底层结构。</p>
+
+  <div id="l1-formula"></div>
+  <h3>定价三变量：一个公式，三句大白话</h3>
+
+  <div class="tblwrap">
+    <table>
+      <thead>
+        <tr><th style="width:120px">变量</th><th>大白话</th><th>看什么</th><th style="width:120px">方向</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>盈利</strong><br><span class="note">分子 · 未来现金流</span></td>
+          <td>公司未来能挣多少钱</td>
+          <td>收入、毛利率、利润、经营现金流、合同负债</td>
+          <td>上调 <span class="up">涨</span>　下调 <span class="down">跌</span></td>
+        </tr>
+        <tr>
+          <td><strong>利率</strong><br><span class="note">分母 · 资金成本</span></td>
+          <td>这笔钱放在别处，无风险能拿多少</td>
+          <td>政策利率、十年期国债、信用利差</td>
+          <td>下行 <span class="up">涨</span>　上行 <span class="down">跌</span></td>
+        </tr>
+        <tr>
+          <td><strong>风险补偿</strong><br><span class="note">分母 · 风险溢价</span></td>
+          <td>因为不确定，我要多要多少回报</td>
+          <td>风险偏好、监管不确定性、流动性、筹码供给</td>
+          <td>下降 <span class="up">涨</span>　上升 <span class="down">跌</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>讲师强调：<strong>任何消息到手，先问它动的是哪一条</strong>，不要把同一件事算两遍。同一条消息可以同时影响多条路径，要分开写。</p>
+
+  <div class="card tight">
+    <h4 style="margin-top:0">当天行情的两个即时示范</h4>
+    <p style="margin-bottom:8px"><strong>① 下调保证金比例 → 大盘普涨。</strong>它动的不是盈利，是<strong>风险补偿</strong>：增量资金入场、监管释放呵护信号，风险偏好抬升，分母变小。所以涨得最好的是<strong>小盘票</strong>——小盘股普遍没有盈利支撑，股价几乎完全由分母决定，对风险补偿最敏感；大盘股受影响但幅度有限。</p>
+    <p style="margin-bottom:0"><strong>② 机器人板块上涨。</strong>特斯拉 Optimus 进展 → 动的<strong>盈利</strong>：市场预期量产会释放订单，产业链公司（拓普等）直接受益。这是分子端。<strong>业绩超预期的个股（如北方华创订单）能涨，是因为分子端足够强，打败了分母端的压制。</strong></p>
+  </div>
+</section>
+
+<section id="l1-moutai">
+  <div class="h2num">1.2</div>
+  <h2>茅台：一份 3000 元的目标价，怎么就成了卖出信号</h2>
+  <p class="h2sub">2021 年 2 月 10 日，股价 2601 元，中信证券给出目标价 3000 元。讲师读完这份研报，决定卖出。</p>
+
+  <h3>先把目标价拆成两个数</h3>
+  <div class="formula">
+    <span class="lbl">TARGET PRICE = EPS × P/E</span>
+    3,000 元 <b>≈</b> 每股收益 41.8 元 <b>×</b> 估值 72 倍<br>
+    <span class="dim">而当时股价 2,601 元 ÷ 41.8 元 ≈ 62 倍</span><br><br>
+    <span class="dim">→ 盈利预测只上调了约 3%，估值却要从 62 倍抬到 72 倍</span>
+  </div>
+
+  <p>这就是关键：<strong>3000 元是靠估值推上去的，不是靠盈利推上去的。</strong>研报里所有关于定制酒提价、直营渠道放量、产品结构升级的论证，最终只支撑了 3% 的 EPS 上调；剩下 16% 的空间，全部来自"愿意给更高的倍数"。</p>
+
+  <div class="grid g4">
+    <div class="kpi"><div class="v">41.8</div><div class="k">研报预测 2021 EPS（元）</div></div>
+    <div class="kpi"><div class="v">41.76</div><div class="k">实际 2021 EPS（元）</div></div>
+    <div class="kpi"><div class="v">62 → 72</div><div class="k">当前 → 目标估值（倍）</div></div>
+    <div class="kpi"><div class="v">−20%</div><div class="k">2601 → 年末约 2050 元</div></div>
+  </div>
+
+  <p>事后验证非常残酷，也非常清楚：<strong>盈利预测几乎完美</strong>（41.8 对 41.76，四舍五入就是同一个数），<strong>但股价跌了 20%</strong>。跌的不是业绩，是倍数——年底估值压到 49 倍。同期净利润从 466.97 亿增到 524.6 亿，业绩是增长的。</p>
+
+  <div class="quote">
+    公司可以兑现盈利，但如果你买的倍数过高，你依然会亏钱。<br>
+    <span class="who">第一课 · 茅台案例的唯一结论</span>
+  </div>
+
+  <h3>分母端到底发生了什么</h3>
+  <p>三条同时发生，全部落在分母：</p>
+  <div class="grid g3">
+    <div class="mini">
+      <h5>利率上行</h5>
+      <p>疫情常态化，十年期美债收益率从 0.9% 抬到 1.7%。要求回报率上升，同样的盈利只能给更低倍数。</p>
+    </div>
+    <div class="mini">
+      <h5>通胀起来</h5>
+      <p>资金从消费抱团撤出，转去买有色、紫金矿业、江西铜业、山东黄金——风格切换，本质是风险偏好的迁移。</p>
+    </div>
+    <div class="mini">
+      <h5>抱团瓦解</h5>
+      <p>当券商论证上涨的依据不再是盈利增加，而是"给更高倍数"，说明筹码结构已经脆弱。</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h4 style="margin-top:0">研报的正确读法（也是本课最可迁移的一条技能）</h4>
+    <ol style="margin-bottom:0">
+      <li>先看<strong>目标价</strong>，但不要停在那里；</li>
+      <li>把它拆成 <strong>EPS 预测</strong> 和 <strong>估值倍数</strong>；</li>
+      <li>分别找证据：EPS 靠什么假设？假设能不能验证？倍数凭什么高于当下？</li>
+      <li>再判断：这份"上涨空间"，是<strong>业绩要给出来的</strong>，还是<strong>情绪要给出来的</strong>。</li>
+    </ol>
+  </div>
+
+  <p class="note">补充一个现实约束：国内券商的个股研报几乎看不到"卖出"评级，因为分析师要调研、要维护与上市公司的关系。所以<strong>看空的观点通常不写在评级里，而是藏在估值倍数里</strong>——这也是为什么必须拆开看。相对地，EPS 预测往往是研报里最实事求是的部分。</p>
+
+  <h3>三个变量，换成一个店主的直觉</h3>
+  <p>把买股票想成<strong>盘一家店</strong>：一年能挣多少（盈利）；钱存银行能拿多少利息（利率）；这家店能不能按预期开下去、会不会被整改（风险补偿）。三件事想清楚，价格高低自然有判断。</p>
+  <p>讲师也给了当下（课堂时点）的映射：<strong>国家队入场买 500 亿</strong>，改善的是第三项——投资者承担的不确定性下降，分母变小，股价上涨。所谓"924 行情"，本质是风险补偿的重定价。</p>
+</section>
+
+<section id="l1-cash">
+  <div class="h2num">1.3</div>
+  <h2>分子端：利润不等于现金</h2>
+  <p class="h2sub">财报要看三个层次：收入 → 利润 → 现金流。层次越往下，越接近真实。</p>
+
+  <div class="grid g3">
+    <div class="mini">
+      <h5>收入</h5>
+      <p>按<strong>会计规则</strong>确认了多少销售额。不是小卖部现款现结，赊账也能确认收入。</p>
+    </div>
+    <div class="mini">
+      <h5>利润</h5>
+      <p>收入 − 成本 − 费用 = <strong>会计收益</strong>。注意是会计收益，不是收到的钱。</p>
+    </div>
+    <div class="mini">
+      <h5>经营现金流</h5>
+      <p>实际收进来 − 实际付出去。<strong>市场里现金最真实，其余科目都可以调。</strong></p>
+    </div>
+  </div>
+
+  <h3>一家小店，把三件事讲透</h3>
+  <div class="tblwrap">
+    <table>
+      <thead>
+        <tr><th style="width:34%">项目</th><th>金额</th><th>说明</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>卖出商品</td><td class="num">100 元</td><td>开票、签了合同，按规则可确认收入</td></tr>
+        <tr><td>成本</td><td class="num">60 元</td><td>已经付给上游</td></tr>
+        <tr><td>客户实际付款</td><td class="num">40 元</td><td>剩余 60 元是应收账款</td></tr>
+        <tr><td><strong>账面利润</strong></td><td class="num up">+40 元</td><td>100 − 60，看起来是赚的</td></tr>
+        <tr><td><strong>经营现金流</strong></td><td class="num down">−20 元</td><td>收 40 − 付 60</td></tr>
+        <tr><td><strong>再买 10 元设备后</strong></td><td class="num down">−30 元</td><td>这就是自由现金流的雏形</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p><strong>利润可以是正的，同时现金流是负的。</strong>这不是财务造假，是商业模式的常态。分辨的关键在于：钱被谁占住了，占多久，能不能收回来。</p>
+
+  <h3>三类典型"利润好看、现金难看"的生意</h3>
+  <div class="grid g3">
+    <div class="mini">
+      <h5>工程类</h5>
+      <p>要垫资。农民工工资不能欠、材料款只能欠一小段，回款却要等项目结算、过年讨款。所以 A 股工程公司估值普遍不高——<strong>分子端有问题</strong>，应收账款可能收不回来。</p>
+    </div>
+    <div class="mini">
+      <h5>军工</h5>
+      <p>全国只有一个客户，研发周期极长；上游（火工品等）不会给你赊账，下游回款慢。同样是"收入确认了，钱没到"。</p>
+    </div>
+    <div class="mini">
+      <h5>传统制造</h5>
+      <p>PCB 是标本：交货后要出 8D 报告、整改公差色差、陪客户吃饭，账期长、费用多。<strong>紧缺时才反转</strong>——货不够卖，客户不挑质量、回款也快。</p>
+    </div>
+  </div>
+
+  <div class="quote">
+    紧缺才有议价权。<br>
+    <span class="who">第一课 · 一句可以贴在屏幕上话</span>
+  </div>
+
+  <p>顺带给了三个造假/风险信号，值得记住：</p>
+  <ul>
+    <li><strong>存贷双高</strong>：账上趴着大量现金，同时还大量借款——正常人不会一边存 1000 万一边借 20 万，这往往是现金科目造假的直接信号（少数是维护银行关系的真实情况，但规模不会这么大）。</li>
+    <li><strong>应收+存货双升</strong>：销售越多、应收越多；扩产越多、存货越多，资本开支还要先垫现金。</li>
+    <li><strong>把"收入增长"当结论</strong>：开票不等于回款，保证金、尾款还会再砍一刀。</li>
+  </ul>
+
+  <div id="l1-capex"></div>
+  <h3>用这条链子读 AI 的新闻</h3>
+  <p>这是第一课最"当下"的一段：把现金流逻辑套到 AI 资本开支上，很多新闻立刻能读懂。</p>
+
+  <div class="card">
+    <p style="margin-bottom:10px"><strong>链条：</strong>云厂商要囤算力 → <span class="pill">资本开支大增</span> → 经营现金流不够覆盖 → <span class="pill">发债 / 融资</span> → 利率高、发债成本上升 → <span class="pill warn">资本开支可能被迫放缓</span> → 硬件订单预期下修。</p>
+    <p style="margin-bottom:0">所以<strong>先涨的是硬件</strong>（英伟达、光模块）：不管云厂商未来能不能收回钱，设备是现在就要买的；<strong>后来跌的也不一定是存储价格</strong>——长协价依然很高，市场提前交易的是"客户未来没钱买"。真正的分歧点只有一个：<strong>这些资本开支未来能不能收回来。</strong></p>
+  </div>
+
+  <div class="grid g2">
+    <div class="mini">
+      <h5>多头</h5>
+      <p>今天囤的算力是未来增长的底座，AI 会创造更大需求，每一分投入都值得，钱会翻倍挣回来。</p>
+    </div>
+    <div class="mini">
+      <h5>空头</h5>
+      <p>现金流没收上来、资本开支却越来越大，靠发债硬撑，利率一高就续不上，投入可能打水漂。</p>
+    </div>
+  </div>
+
+  <p>同一批公司，不同阶段交易的是链条上不同的一环：这段时间交易"资本开支不及预期"，过一段又可能交易"需求爆发"。<strong>看懂链条，才知道市场在给哪一段定价。</strong></p>
+</section>
+
+<section id="l1-haidilao">
+  <div class="h2num">1.4</div>
+  <h2>海底捞：关店 300 家，股价为什么涨</h2>
+  <p class="h2sub">两个事件窗口，一个讲"扩张不等于增长"，一个讲"收缩不等于利空"。</p>
+
+  <h3>窗口一：2021 年 5 月 6 日，翻台率掉了，股价跌 7.4%</h3>
+  <p>大摩来调研，最关心的不是开店数，而是 <strong>3 月和 4 月的翻台率</strong>：3 月每天 3.5—3.7 次，4 月掉到 3 次以下。当时市场正处在"疫情后报复性消费、门店恢复超预期"的乐观叙事里，这个数字直接打掉了叙事。</p>
+
+  <div class="card tight">
+    <p style="margin-bottom:0"><strong>为什么翻台率这么致命？</strong>对已经开出来的店，桌子、厨房、装修、人员成本都是固定的；翻台次数减少，收入立刻下降，但人工成本降不下来。所以<strong>翻台率走弱会直接传导到单店盈利和投资回收期</strong>。而当时给海底捞估值的方法极其简单：<em>门店数 × 单店利润</em>。单店利润一下调，整个乘法就崩了。</p>
+  </div>
+
+  <p>年底的报表把这个担忧坐实了：2021 年收入约 400 多亿、同比 +43%，门店从 1200 多家扩到 1400 多家，<strong>但股东应占亏损约 41.6 亿</strong>。同店样本（600 多家）显示：翻台率 3.8 → 3.54，日均销售额 9.73 万 → 8.74 万；每 100 元收入里，人工、原材料、易耗品、折旧合计从 87.3 元升到 91 元，剩下能覆盖费用的部分从 12.7 元降到 9 元。</p>
+
+  <p><strong>收入增长没有带来利润增长。</strong>这就是"规模不等于规模效应"——制造业越产越便宜，餐饮不是：新店分流老店客流，人效、店效同时被稀释。</p>
+
+  <h3>窗口二：2021 年 10 月 5 日，宣布关停 300 家，下一个交易日涨 4.75%</h3>
+  <p>关店看起来是坏消息：要计提减值、要付解约成本。但市场算的是另一笔账——</p>
+  <ul>
+    <li>一家店如果持续消耗现金，关掉它虽然有一次性损失，但<strong>能止住后续亏损</strong>；</li>
+    <li>放慢新店扩张，<strong>减少未来的装修与设备投入</strong>；</li>
+    <li>剩余门店可以集中客源与管理资源，<strong>单店质量回升</strong>；</li>
+    <li>公司同时立了规矩：<strong>翻台率低于 4 次/天，原则上不开新店</strong>。</li>
+  </ul>
+
+  <div class="tblwrap">
+    <table>
+      <thead><tr><th>2021 年关键现金流（人民币）</th><th style="width:150px">金额</th><th>读法</th></tr></thead>
+      <tbody>
+        <tr><td>股东应占亏损</td><td class="num down">约 −41.6 亿</td><td>账面很难看</td></tr>
+        <tr><td>经营活动现金流</td><td class="num up">+38.06 亿</td><td><strong>经营本身仍在产生现金</strong></td></tr>
+        <tr><td>购置物业厂房等资本开支后</td><td class="num down">约 −6.63 亿</td><td>差额不大，说明扩张在吃现金</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="quote">
+    市场更关注的不是眼前的收入或损失，而是<strong>未来的利润回报能不能改善</strong>。<br>
+    <span class="who">第一课 · 关店案例的定价逻辑</span>
+  </div>
+
+  <p>同一个逻辑反过来也成立：<strong>宣布扩产的公司，常常直接吃一个跌停</strong>（如光纤、光缆环节）。市场不是不认增长，而是在算"扩产之后供给过剩，你还能不能挣钱"。</p>
+
+  <div class="card tight">
+    <h4 style="margin-top:0">顺手记住一个"黄金提问"</h4>
+    <p style="margin-bottom:0">看到一个季度业绩爆表，先别外推，把研报和财报丢给 AI 问一句：<strong>"这个利润能延续吗？为什么能延续？它靠的是涨价、存货、还是产能？"</strong>——存储模组（江波龙、德明利、佰维）就是典型：单季利润靠低价存货在涨价周期里兑现，<strong>今年卖去年的货赚钱，不代表明年卖今年的货还赚钱</strong>。线性外推是散户最贵的习惯。</p>
+  </div>
+</section>
+
+<section id="l1-discount">
+  <div class="h2num">1.5</div>
+  <h2>分母端：时间是有价格的</h2>
+  <p class="h2sub">金融学只需要记住一句话：今天的 100 块，不等于十年后的 100 块。</p>
+
+  <div class="tblwrap">
+    <table>
+      <thead><tr><th>折现率</th><th>1 年后的 100 元，今天值</th><th>10 年后的 100 元，今天值</th></tr></thead>
+      <tbody>
+        <tr><td class="num">5%</td><td class="num">约 95.24 元</td><td class="num">约 61 元</td></tr>
+        <tr><td class="num">8%</td><td class="num">约 92.6 元</td><td class="num">约 46 元</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p><strong>等待越久，对折现率越敏感。</strong>这解释了两件事：</p>
+  <ul>
+    <li><strong>成长股波动天生更大。</strong>创新药、AI 软件、传媒，价值大量来自很多年之后的现金流，折现率一动，今天的估值就大幅重估。所以做科技股不要期待"只跌 2%、3%"——它本来就是敏感体质。</li>
+    <li><strong>价值股为什么稳。</strong>中国电信、工商银行的收入年际变化小，价值集中在近期现金流，对利率不敏感。</li>
+  </ul>
+
+  <h3>风险补偿：为"不确定"多要的那部分</h3>
+  <p>不确定性越高，投资者要求的补偿越高，愿意出的价格越低；不确定性下降，分母变小，价格就涨——国家队坚定买入、监管态度转暖，涨的都是这一块。</p>
+
+  <h3>同一个"降息"，落到不同公司身上是相反的</h3>
+  <div class="grid g3">
+    <div class="mini">
+      <h5>成长股 <span class="pill">最敏感</span></h5>
+      <p>收入更多来自未来、估值倍数更高，折现率一降，弹性最大。</p>
+    </div>
+    <div class="mini">
+      <h5>银行 <span class="pill warn">要小心</span></h5>
+      <p>若贷款利率降得比存款多，净息差被压缩——降息对它是<strong>分子端的坏消息</strong>。</p>
+    </div>
+    <div class="mini">
+      <h5>出口企业 <span class="pill">受益</span></h5>
+      <p>降息通常伴随本币走弱，利好出口；但对原材料靠进口、做内销的公司，是成本上升。</p>
+    </div>
+  </div>
+  <p class="note">所以宏观事件不能停留在"降息=利好"这种口号层面，必须落到具体公司的分子与分母上，看它究竟动的是哪一头。</p>
+</section>
+
+<section id="l1-drill">
+  <div class="h2num">1.6</div>
+  <h2>四条消息，各自动哪一条</h2>
+  <p class="h2sub">课堂练习：把新闻归位到"分子 / 利率 / 风险补偿"，再判断方向。</p>
+
+  <div class="tblwrap">
+    <table>
+      <thead><tr><th style="width:44%">消息</th><th>动的是</th><th>怎么判断</th></tr></thead>
+      <tbody>
+        <tr><td>客户回款变快、账期缩短</td><td><strong>分子 · 现金流质量</strong></td><td>利润表不变，但现金回收加快，自由现金流改善 → 正面</td></tr>
+        <tr><td>国债收益率明显下行</td><td><strong>分母 · 估值</strong></td><td>折现率下降，估值抬升；成长股弹性更大</td></tr>
+        <tr><td>监管比原来担忧的更温和</td><td><strong>分母 · 风险补偿</strong></td><td>不确定性下降 → 分母变小 → 价格修复</td></tr>
+        <tr><td>新增 100 家门店 / 新扩产线</td><td><strong>要看</strong></td><td>若单店（单线）回报仍高于成本、现金流为正 → 好事；若靠降价换量、吃现金 → 是坏消息</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="practice">
+    <div class="eyebrow">ASSIGNMENT</div>
+    <p style="margin-bottom:8px"><strong>课后三练（讲师布置）：</strong></p>
+    <ul>
+      <li>找一份研报，把目标价拆成 EPS × 倍数，看它到底靠什么涨。</li>
+      <li>找一家公司，标出"支撑估值最关键的那条证据"，再去财报里验证。</li>
+      <li>找一条经营消息，用一句话说清它<strong>对未来经营现金流</strong>是正还是负。</li>
+    </ul>
+  </div>
+</section>
+
+<section id="l1-take">
+  <div class="h2num">1.7</div>
+  <h2>第一课结论：三句话</h2>
+  <p class="h2sub">如果只带走三句，就带这三句。</p>
+
+  <div class="grid g3">
+    <div class="mini">
+      <div class="n">01</div>
+      <h5>目标价要拆</h5>
+      <p>拆成盈利与倍数。盈利可以兑现，倍数不兑现，你依然亏钱。茅台 41.8 对 41.76，股价照跌 20%。</p>
+    </div>
+    <div class="mini">
+      <div class="n">02</div>
+      <h5>利润不等于现金</h5>
+      <p>收入是会计确认，利润是会计收益，现金才是真的。看回款、看应收、看合同负债、看资本开支。</p>
+    </div>
+    <div class="mini">
+      <div class="n">03</div>
+      <h5>好坏不由直觉定</h5>
+      <p>关店是好事、扩产是坏事，都成立。判断标准只有一个：<strong>未来现金流是否改善，以及价格是否已经反映。</strong></p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h4 style="margin-top:0">买入前三问</h4>
+    <ol style="margin-bottom:0">
+      <li>这家公司未来能挣多少钱？（分子）</li>
+      <li>这些钱什么时候能挣到？——越依赖远期回报，越要盯折现率和长期假设。</li>
+      <li>当前价格已经包含了多少期待？如果已经涨到天上，要求它未来样样都好，你的回报空间就很小。</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ======================= LESSON 2 ======================= -->
+<div class="lesson-head" id="lesson2">
+  <div class="no">LESSON 02</div>
+  <h2>利好来了，市场究竟在给什么定价</h2>
+  <div class="meta">
+    <span>原书第 11—17 页</span>
+    <span>约 90 分钟 / 30 页课件</span>
+    <span>案例：腾讯 · 恒瑞 · 三生制药 · 信达生物</span>
+    <span>关键词：判断卡 / 预期差 / 合同负债 / 离场条件</span>
+  </div>
+</div>
+
+<section id="l2-hook">
+  <div class="h2num">2.1</div>
+  <h2>开场案例：一个"真利好"，两种结局</h2>
+  <p class="h2sub">2025 年 7 月，恒瑞与 GSK 达成合作，A 股涨停、H 股单日 +24.5%。然后呢？</p>
+
+  <div class="kpis">
+    <div class="kpi"><div class="v">+10.0%</div><div class="k">公告日 A 股</div></div>
+    <div class="kpi"><div class="v">+24.5%</div><div class="k">公告日 H 股</div></div>
+    <div class="kpi"><div class="v">−4%</div><div class="k">A 股：公告日 → 2025 年底</div></div>
+    <div class="kpi"><div class="v">−16%</div><div class="k">H 股：公告日 → 2025 年底</div></div>
+  </div>
+
+  <p>事情是真的，首付款也真的到账了，但<strong>追进去的人没赚钱</strong>。这就是全课的问题：利好来了，市场到底在给什么定价？</p>
+
+  <div class="quote">
+    市场定价的不是消息好不好，而是它<strong>比原来想的好多少</strong>，以及这份好<strong>在什么时候、什么条件下</strong>能变成真实的利润。
+  </div>
+
+  <h3>一张卡：读完一条消息，留下五行</h3>
+  <p>讲师要求把它抄进手机备忘录，遇到任何消息都套一遍，也直接喂给 AI。</p>
+
+  <div class="tblwrap">
+    <table>
+      <thead><tr><th style="width:74px">栏目</th><th>要写什么</th><th>关键提问</th></tr></thead>
+      <tbody>
+        <tr><td><strong>事实</strong></td><td>哪笔钱、哪条规则？金额附带什么条件？</td><td>哪些是已经到手的现金，哪些是带条件的远期款？</td></tr>
+        <tr><td><strong>路径</strong></td><td>怎样进入利润表？怎样改变资金成本和风险补偿？</td><td>它影响的是分子，还是分母？</td></tr>
+        <tr><td><strong>原预期</strong></td><td>公告前涨了多少？估值、券商预测、公司目标是什么？</td><td>这条消息超的是"谁的预期"？</td></tr>
+        <tr><td><strong>验证</strong></td><td>下一次用什么证据、在什么时候检查？</td><td>财报哪个科目？哪份公告？哪一天？</td></tr>
+        <tr><td><strong>动作</strong></td><td>持有与空仓分别怎么做？什么条件下改判断？</td><td>减仓条件能不能写成数字？</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="note">讲师原话大意：AI 能回答问题，但给不了框架。把这五个问题固定下来，它就是你问 AI 的"标准模板"——不同 AI 交叉问，结论更稳。</p>
+</section>
+
+<section id="l2-lens">
+  <div class="h2num">2.2</div>
+  <h2>三个观察角度，落在同一个框架</h2>
+  <p class="h2sub">第一课的三变量，在第二课变成三个"消息阅读问题"。</p>
+
+  <div class="tblwrap">
+    <table>
+      <thead><tr><th style="width:110px">角度</th><th>大白话</th><th>读消息时问</th></tr></thead>
+      <tbody>
+        <tr><td><strong>盈利</strong></td><td>公司未来能赚多少钱</td><td>收入、成本、利润确认节奏，变了吗？</td></tr>
+        <tr><td><strong>利率</strong></td><td>别处的无风险回报是多少</td><td>利率的方向与速度，和原先预期比如何？</td></tr>
+        <tr><td><strong>风险补偿</strong></td><td>为不确定性多要多少回报</td><td>经营边界和兑现把握，变了吗？</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>课件特别标注一句：<strong>同一条消息可影响多条路径，分析时分开写，避免重复计算。</strong>这是第一课就强调过的纪律。</p>
+
+  <h3>为什么"预期"比"事实"更重要：腾讯三段走势</h3>
+  <p>先看结果：一家公司三年里跌 54%、涨 113%、再跌 29%，<strong>而业绩最好的那一年，股价是跌的</strong>。这不是反常，这是定价机制的正常表现。</p>
+
+  <div class="tblwrap">
+    <table>
+      <thead><tr><th style="width:26%">阶段</th><th>腾讯</th><th>恒指</th><th>当时的经营事实</th></tr></thead>
+      <tbody>
+        <tr><td><strong>下跌</strong>　2021 年底 → 2022/10</td><td class="num down">−54%</td><td class="num down">−37%</td><td>调整后利润连续四个季度同比下滑</td></tr>
+        <tr><td><strong>修复</strong>　2022/10 → 2023/1/27</td><td class="num up">+113%</td><td class="num up">+55%</td><td>三季报利润止跌，四信号出现</td></tr>
+        <tr><td><strong>回落</strong>　2023/1/27 → 年底</td><td class="num down">−29%</td><td class="num down">−25%</td><td>2023 全年利润 +36%（业绩最好的一年）</td></tr>
+        <tr><td><strong>2023 全年</strong></td><td class="num down">约 −7%</td><td class="num down">—</td><td>收入 +10%、毛利 +23%</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card tight">
+    <p style="margin-bottom:0"><strong>答案公布：业绩最好的是第三段。</strong>而翻倍那一段的起点，公司手里的成绩单是"利润连续四个季度同比下滑"——<strong>从业绩最差的时候开始翻倍，从业绩最好的时候开始下跌。</strong>这就是"价格先行"。</p>
+  </div>
+</section>
+
+<section id="l2-steps">
+  <div class="h2num">2.3</div>
+  <h2>四步阅读法，和三条不能破的底线</h2>
+  <p class="h2sub">事实 → 路径 → 原预期 → 验证日，第五行才写动作。讲师把它比作扎马步：正规军和野路子的区别，不在收益，在于有没有规矩。</p>
+
+  <div class="grid g4">
+    <div class="mini"><div class="n">STEP 1</div><h5>事实</h5><p>到底发生了什么？钱是什么规则、什么条件？</p></div>
+    <div class="mini"><div class="n">STEP 2</div><h5>路径</h5><p>怎么进利润表？怎么改变资金成本与风险补偿？</p></div>
+    <div class="mini"><div class="n">STEP 3</div><h5>原预期</h5><p>公告前涨了多少？券商、公司自己怎么说？</p></div>
+    <div class="mini"><div class="n">STEP 4</div><h5>验证日</h5><p>下一次用什么证据、在哪一天检查？</p></div>
+  </div>
+
+  <h3>三条底线</h3>
+  <div class="tblwrap">
+    <table>
+      <thead><tr><th style="width:150px">底线</th><th>意思</th><th>常见踩坑</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>一：金额先写条件</strong></td>
+          <td>带条件的远期款，不计入已经兑现的业绩</td>
+          <td>"潜在 200 亿""最高可达""理论最强"——都不算数。要问：<strong>这次确定能到手多少？</strong></td>
+        </tr>
+        <tr>
+          <td><strong>二：比较必须有基准</strong></td>
+          <td>说清是哪家机构、哪一天的预测，或哪一段价格</td>
+          <td>只说"超预期"却不说超谁的预期。要靠券商研报、股价涨幅、公司公开目标来定位基准；<strong>如果预期早已打进货价，消息落地那天可能就是跌的那天。</strong></td>
+        </tr>
+        <tr>
+          <td><strong>三：验证落空就改判断</strong></td>
+          <td>原先押注的变量没兑现，不能临时换故事</td>
+          <td>预告说首付款今年增厚利润，结果没落地，改口说"我看的是长期"。<strong>这是把亏损合理化，不是投资。</strong></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card tight">
+    <p style="margin-bottom:0"><strong>持有者和空仓者问的问题不一样。</strong>持有的人问："这条利好是已经兑现完了，还是可以继续拿？"空仓的人问："我还能涨多少？后面还有多少空间？"——<strong>答不上来，就等。</strong></p>
+  </div>
+</section>
+
+<section id="l2-tencent">
+  <div class="h2num">2.4</div>
+  <h2>腾讯：一份完整的定价史</h2>
+  <p class="h2sub">它同时被两套环境管着——内地的经营与监管，香港（美元）的利率。这两套环境经常不同步，这就是理解它的钥匙。</p>
+
+  <div class="card">
+    <h4 style="margin-top:0">先理解这家公司的结构</h4>
+    <p style="margin-bottom:0">生意基本全在内地：微信、游戏、视频号、广告。但股票在香港交易，港币挂钩美元，所以<strong>资金成本跟着美联储走</strong>。结果就是：内地监管变化打它的分子与风险补偿，美元利率变化打它的分母，两者经常反向。</p>
+  </div>
+
+  <h3>三次冲击，一次修复</h3>
+
+  <div class="timeline">
+    <div class="tl hi">
+      <div class="d">2021 / 08 / 30 公布，09 / 01 施行</div>
+      <div class="t">未成年人游戏新规：正式规则，不是征求意见</div>
+      <p class="b">未成年人仅可在周五、周六、周日及法定节假日 20:00—21:00 使用网络游戏。<strong>影响远小于股价跌幅</strong>：腾讯后来披露，未成年人流水只占本土游戏约 1.5%。</p>
+    </div>
+    <div class="tl">
+      <div class="d">2022 全年</div>
+      <div class="t">三重压力叠加：利润、利率、筹码</div>
+      <p class="b">三季度收入 −2%、本土游戏 −7%、广告 −5%；美联储把目标区间加到 4.25%—4.50%；6 月 27 日大股东 Prosus 宣布出售股份支持自身回购。三个利空叠加，跌 54%。</p>
+    </div>
+    <div class="tl hi">
+      <div class="d">2022 / 11 / 10 — 11 / 17</div>
+      <div class="t">四条信号，三个变量同时转向</div>
+      <p class="b">11/10 美国 CPI 7.7%，十年期美债 4.15% → 3.83%（利率）；11/11 优化防控二十条（经营环境）；11/16 三季报调整后利润 +2%，结束连续四季下滑（盈利）；11/17 新版号含腾讯（风险补偿/监管预期）。</p>
+    </div>
+    <div class="tl">
+      <div class="d">2022 / 10 / 31 → 2023 / 01 / 27</div>
+      <div class="t">两段涨幅：+42%，再 +50%</div>
+      <p class="b">从 10 月底到 11/17 涨 42%；很多人这时说"已经涨四成，追不了了"。但从 11/17 到 1/27，<strong>又涨了 50%</strong>。</p>
+    </div>
+    <div class="tl">
+      <div class="d">2023 / 03 / 16（对照案例）</div>
+      <div class="t">只有"表态"的那次，涨完继续跌</div>
+      <p class="b">金融委会议提到平台整改"更加稳妥、尽快完成"，腾讯当日大涨（风险补偿改善半个）。但版号没发、美联储当天开始加息、四季报利润大幅下降——<strong>三样里只动了半个</strong>，从那天收盘到 10 月底又跌 44%。</p>
+    </div>
+    <div class="tl hi">
+      <div class="d">2023 / 12 / 22</div>
+      <div class="t">《网络游戏管理办法》征求意见稿</div>
+      <p class="b">腾讯 −12.35%、网易 −24.6%、恒指 −1.69%。次日主管部门回应"将认真研究、修改完善"；2024/1/22 意见截止；后来草案从官网撤下，股价当日回升。<strong>当天割掉的人，卖在了全年最低点附近。</strong></p>
+    </div>
+  </div>
+
+  <h3>关键一课：三样里，至少要有两样是真的</h3>
+  <div class="grid g2">
+    <div class="mini">
+      <h5>2022 年 3 月：半个</h5>
+      <p>只有一句表态，没有版号、没有利润、利率还在加。结果：跌 44%。</p>
+    </div>
+    <div class="mini">
+      <h5>2022 年 11 月：三个</h5>
+      <p>CPI 真的降了、二十条真的发了、版号真的有了、财报真的出了。结果：+42% → 再 +50%。</p>
+    </div>
+  </div>
+
+  <div class="quote">
+    抄底的硬标准：<strong>三样（盈利、利率、风险补偿）至少有两样转向，而且要有拿得出的落地文件或数据。</strong>没有信号时抄底，必须做好仓位管理。
+  </div>
+
+  <p>这一段还留了一个非常实用的结论：<strong>你不需要买在最低点。</strong>等信号都转好再进，你付出的代价是前面那四成涨幅，换来的是确定性。<strong>大多数人更适合做"跟随型"，而不是"预判型"。</strong></p>
+
+  <h3>第三个问题：2023 年业绩那么好，钱去哪了</h3>
+  <div class="tblwrap">
+    <table>
+      <thead><tr><th>2023 年</th><th style="width:150px">表现</th><th>说明</th></tr></thead>
+      <tbody>
+        <tr><td>收入 / 毛利</td><td class="num up">+10% / +23%</td><td>毛利率 43% → 48%，高毛利业务占比提升</td></tr>
+        <tr><td>调整后利润</td><td class="num up">全年 +36%</td><td>三季度 +39%，利润增速快于收入</td></tr>
+        <tr><td>股价（1 月高点 → 年底）</td><td class="num down">−29%</td><td>全年约 −7%</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>三个解释，按重要性排序：</p>
+  <ol>
+    <li><strong>涨多了。</strong>2022/10 到 2023/1 已经先涨 113%，把修复提前打进价格。后面业绩兑现，属于"不算惊喜"。<em>价格里已经装了"业绩将全面反转"，接下来要验证的门槛就变得极高。</em></li>
+    <li><strong>利率回头了。</strong>2023 年 7 月政策利率加到 5.25%—5.50%，10 月十年期美债逼近 5%，比 2022 年让大家恐慌的高点还高。盈利变好、分母变差，两边对冲。</li>
+    <li><strong>监管与筹码。</strong>年底游戏新规草案 + Prosus 持续减持。</li>
+  </ol>
+
+  <div class="card">
+    <h4 style="margin-top:0">所以买好公司之前，先问一句</h4>
+    <p style="margin-bottom:0"><strong>"它过去三个月涨了多少？"</strong>如果已经翻倍，说明业绩预期已经被打进价格，此时最该做的不是追，而是盯紧财报：业绩是超预期、还是只是符合预期？如果只是符合预期，而利率又转向，就该减。</p>
+  </div>
+
+  <h3>把动作写成数字</h3>
+  <div class="tblwrap">
+    <table>
+      <thead><tr><th style="width:110px">身份</th><th>动作</th><th>可执行的触发条件（课堂示范）</th></tr></thead>
+      <tbody>
+        <tr><td><strong>持有</strong></td><td>继续拿，但预设离场</td><td>十年期美债收益率重新站上 <strong>4.2%</strong>（2022/10 恐慌平台），或<strong>版号连续两个月停发</strong> → 减仓。2023/8/15 收益率 4.22%，次日腾讯较 11/17 高 18.6%，之后到年底跌 10.7%。</td></tr>
+        <tr><td><strong>空仓</strong></td><td>信号确认后分批评估</td><td>不必等最低点，11 月底就可以分批；但不用一次打满。</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="note">讲师特别强调：离场条件不能用"利率回头就减"这种话，因为它等于没写。要<strong>事先</strong>写出一个查得到的数字，并说明这个数字为什么成立——你是因为利率下场的，就得用利率离场。</p>
+</section>
+
+<section id="l2-ruler">
+  <div class="h2num">2.5</div>
+  <h2>预期差五把尺子</h2>
+  <p class="h2sub">"超预期"是被用得最烂的三个字。要判断它，先得有可以比较的数字。</p>
+
+  <div class="grid g2">
+    <div class="mini"><div class="n">RULER 01</div><h5>价格本身</h5><p>公告前三个月、年初至今涨了多少？涨得越多，说明好消息已经被提前埋伏。这个数 10 秒就能查到。</p></div>
+    <div class="mini"><div class="n">RULER 02</div><h5>估值倍数</h5><p>按<strong>今年预测利润</strong>算多少倍？横向比同业、纵向比自己的历史区间。</p></div>
+    <div class="mini"><div class="n">RULER 03</div><h5>券商预测</h5><p>不看评级（内资研报几乎全是买入），看<strong>机构、日期、预测区间与关键假设</strong>。区间越宽，说明专业的人也没算明白，分歧越大。</p></div>
+    <div class="mini"><div class="n">RULER 04</div><h5>公司自己的目标</h5><p>财报里公开过的经营目标，是管理层的承诺基线，比外部预测更硬。</p></div>
+    <div class="mini"><div class="n">RULER 05</div><h5>首付款 ÷ 市值</h5><p>两个比值：<strong>首付款 ÷ 公告前市值</strong>；<strong>当日市值增量 ÷ 首付款</strong>。第一个看"钱有多重"，第二个看"市场提前付了几倍"。</p></div>
+    <div class="mini"><div class="n">NOTE</div><h5>口径提醒</h5><p>首付款是<strong>税前款项</strong>，不能直接当净利润或内在价值；比较的是量级，不是精确估值。</p></div>
+  </div>
+
+  <p class="note">第三把尺子值得单独记：宁德时代这类公司，各家券商的电池盈利预测差别极大——<strong>这说明连专业的人都没算清楚</strong>。这种票，价格上下摆动的幅度天然更宽，追高更容易被埋。</p>
+</section>
+
+<section id="l2-hengrui">
+  <div class="h2num">2.6</div>
+  <h2>恒瑞：125 亿美元，拆成三笔钱</h2>
+  <p class="h2sub">2025 年 7 月 28 日，与 GSK 达成合作。公告正文只有三页纸，只讲了三件事。</p>
+
+  <h3>第一步：先看"原预期"</h3>
+  <p>公告之前，市场已经走了一大段：5 月 23 日恒瑞 H 股上市，发行价 44.05 港元；7 月 1 日医保局、卫健委发布支持创新药措施；<strong>到公告前一个交易日，A 股年内约 +23%，H 股较发行价约 +54%</strong>。也就是说，"创新药能卖到海外"这件事，市场早就开始定价了。</p>
+
+  <h3>第二步：把标题拆开</h3>
+  <div class="tblwrap">
+    <table>
+      <thead><tr><th style="width:26%">款项</th><th style="width:26%">金额</th><th>兑现条件</th></tr></thead>
+      <tbody>
+        <tr><td><strong>首付款</strong></td><td class="num">5 亿美元<br>约 36 亿元人民币</td><td>按协议支付，签约即给。<strong>这是唯一"确定到手"的钱。</strong></td></tr>
+        <tr><td><strong>选择权与里程碑</strong></td><td class="num">潜在约 120 亿美元</td><td>所有项目均获行权、且所有里程碑均实现，才可能拿到。公告自己加了星号：<strong>金额存在不确定性。</strong></td></tr>
+        <tr><td><strong>销售提成</strong></td><td class="num">比例未披露</td><td>对应产品真正上市卖出之后才有。</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>讲师打了个比方：这份合同更像一份<strong>工作邀约</strong>——底薪 5 亿，绩效奖金最高 120 亿，但要连续完成十几个 KPI，周期很长，而且部分 KPI 由对方决定是否让你做。</p>
+
+  <h4>四道门槛，分别检查</h4>
+  <div class="tblwrap">
+    <table>
+      <thead><tr><th style="width:30%">条件</th><th>公告能支持的判断</th></tr></thead>
+      <tbody>
+        <tr><td>HRS-9821 许可</td><td>尚待反垄断审批后生效</td></tr>
+        <tr><td>其他最多 11 个项目</td><td>公告时处于非临床阶段，恒瑞主导推进至一期完成（需含海外受试者数据）</td></tr>
+        <tr><td>GSK 是否行权</td><td>对方拥有<strong>选择权</strong>，可做可不做，不能当必然</td></tr>
+        <tr><td>后续里程碑</td><td>开发、注册、销售条件分别兑现，每一段都要过</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>第三步：量级对比，第 19 页那张图最重要</h3>
+  <div class="kpis">
+    <div class="kpi"><div class="v">3,600 亿</div><div class="k">公告前 A 股市值</div></div>
+    <div class="kpi"><div class="v">约 36 亿</div><div class="k">确定到手的首付款</div></div>
+    <div class="kpi"><div class="v">≈ 1%</div><div class="k">首付款 ÷ 市值</div></div>
+    <div class="kpi"><div class="v">≈ 10 倍</div><div class="k">当日市值增量 ÷ 首付款</div></div>
+  </div>
+
+  <p>一天之内，市场<b>多给了 360 亿市值，是首付款的 10 倍</b>。多出来的 9 倍是什么？是市场在为<strong>远期期权</strong>定价，加上"研发能力被国际大厂认证"的<strong>故事溢价</strong>——市场开始交易"恒瑞会成为海外药厂眼里的香饽饽，未来还会有更多这样的合作"。</p>
+
+  <div class="quote">
+    125 亿美元这个数没有错。错的是一部分人把它<strong>直接当成 125 亿美元现金</strong>，加进公司市值里。
+  </div>
+
+  <h3>第四步：验证日——三个时间点，把故事打回基本面</h3>
+  <div class="tblwrap">
+    <table>
+      <thead><tr><th style="width:150px">时点</th><th>事实</th><th>价格反应</th></tr></thead>
+      <tbody>
+        <tr><td>公告后至阶段高点</td><td>A 股较公告日最高 +17%，H 股 +11%</td><td class="up">先给你一段浮盈</td></tr>
+        <tr><td>2025 三季报次日</td><td>收入、净利约 +10%，但首付款未大额进利润</td><td class="down">A −5.1% / H −5.2%</td></tr>
+        <tr><td>2026 中报次日</td><td>收入 −1.9%、扣非 −12.7%、仿制药 −16.1%</td><td class="down">A −6.0% / H −9.6%</td></tr>
+        <tr><td>公告日 → 备课日</td><td>故事讲完，回到主业</td><td class="down">A −24% / H −47%</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>同期还有一个细节：至备课日，创新药板块 ETF −10.7%，H 股相对 A 股的约 25% 溢价也消失了。所以不能只盯"授权收入"这一项，<strong>主业、板块、A/H 价差都要一起看</strong>。</p>
+
+  <h3>第五步：券商预测为什么差 25 亿</h3>
+  <div class="tblwrap">
+    <table>
+      <thead><tr><th>机构（2025 年净利润预测）</th><th style="width:120px">金额（亿元）</th><th>备注</th></tr></thead>
+      <tbody>
+        <tr><td>方正</td><td class="num">68.7</td><td>7/29</td></tr>
+        <tr><td>光大</td><td class="num">83.3</td><td>7/28，只上调约 15 亿，未全额计入首付</td></tr>
+        <tr><td>国泰海通</td><td class="num">92.8</td><td>7/29 媒体转述 7/28 报告</td></tr>
+        <tr><td>华源</td><td class="num">94.3</td><td>7/29</td></tr>
+        <tr><td><strong>实际（年报）</strong></td><td class="num"><strong>77.1</strong></td><td>三季报后仍分歧：国金约 90.0、华泰 87.5、民生 94.84</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p><strong>最高与最低差约 25.6 亿元</strong>，核心分歧只有一个：那 5 亿美元，今年算不算进利润表、算多少。事后看，实际 77.1 亿，<strong>三家乐观的预测全错</strong>。</p>
+
+  <p>所以拿到研报的第一件事，不是看目标价，而是<strong>把几家机构的"当年利润预测"放进一张表</strong>：区间窄，说明市场算得清楚；区间宽，说明分歧大，你必须自己写清验证日、并判断未来更像哪一家。</p>
+
+  <h3>第六步：钱去哪了——一个必须学会看的科目</h3>
+  <div class="card">
+    <p style="margin-bottom:10px"><strong>为什么收到 36 亿，利润没涨？</strong>因为它进了<em>合同负债</em>。</p>
+    <p style="margin-bottom:10px">合同负债的意思是：<strong>钱已经收了，活儿还没干完</strong>。先欠着客户，干一点、转一点收入。</p>
+    <div class="grid g3" style="margin:14px 0">
+      <div class="kpi"><div class="v">1.6 → 39.7 亿</div><div class="k">合同负债：2025 年初 → 三季度末（+38.1 亿）</div></div>
+      <div class="kpi"><div class="v">≈ 1 亿美元</div><div class="k">2025 年确认的首付相关收入</div></div>
+      <div class="kpi"><div class="v">11.76 亿</div><div class="k">2026 上半年 GSK 相关收入</div></div>
+    </div>
+    <p style="margin-bottom:0">财务没有造假，钱确实收到了，只是<strong>按履约进度分期确认</strong>。到 2026 年，这笔钱逐步释放：2026 上半年确认近 12 亿收入，2026Q3 单季净利润 <strong>+88.92%</strong>。同一笔钱，2025/10/28 季报次日 A 股 −5.1%，2026/10/28 季报次日 +6.2%——<strong>钱没变，变的是会计节奏。</strong></p>
+  </div>
+
+  <div class="quote">
+    看到授权、预收款、大订单，就去翻<strong>合同负债</strong>。它暴增，说明钱到了、利润没到。<strong>只看这一个数，比看一百篇解读都有用。</strong>
+  </div>
+
+  <h3>恒瑞案例的三条结论</h3>
+  <div class="grid g3">
+    <div class="mini"><div class="n">01</div><h5>利好要拆成兑现</h5><p>合作是真的，钱是真的，但 125 亿要拆成首付、条件款、提成，分别算概率与时间。</p></div>
+    <div class="mini"><div class="n">02</div><h5>风险都写在公告里</h5><p>四道条件、客户选择权、里程碑，全在公告里。涨停那天，没人愿意往下读。</p></div>
+    <div class="mini"><div class="n">03</div><h5>后面必须靠财报验证</h5><p>验证日要具体到科目：首付款确认了多少、合同负债多少、主业如何。</p></div>
+  </div>
+</section>
+
+<section id="l2-exit">
+  <div class="h2num">2.6+</div>
+  <h2>课堂练习：同一天，两个相反的结局</h2>
+  <p class="h2sub">两家公司同一年、同一行业、首付款量级接近，公告前都涨了一倍多。一个追进去赚钱，一个当天被套。</p>
+
+  <div class="tblwrap">
+    <table>
+      <thead><tr><th style="width:26%">比较项</th><th>甲公司 · 三生制药 × 辉瑞<br><span class="note">2025/5/20</span></th><th>乙公司 · 信达生物 × 武田<br><span class="note">2025/10/22</span></th><th>恒瑞（对照）</th></tr></thead>
+      <tbody>
+        <tr><td>首付款 / 里程碑</td><td>12.5 亿美元 / 上限 48 亿</td><td>12 亿美元（含 1 亿认购新股）/ 上限 102 亿</td><td>5 亿美元 / 潜在 120 亿</td></tr>
+        <tr><td><strong>首付 ÷ 公告前市值</strong></td><td class="num up">约 28%</td><td class="num down">约 6%</td><td class="num">约 1%</td></tr>
+        <tr><td><strong>市值增量 ÷ 首付</strong></td><td class="num up">开盘 0.5 倍 / 收盘 1.15 倍</td><td class="num down">开盘 1.6 倍 / 收盘为负</td><td class="num down">收盘约 10 倍</td></tr>
+        <tr><td>后续开发费用</td><td>海外试验由买方承担，款项不可退还</td><td>公司出 40% 开发成本，美国市场四六分成</td><td>公司主导研发至一期</td></tr>
+        <tr><td>公告前涨幅</td><td>年内 +138%，最近两交易日 +27%</td><td>年内 +137%，较两周前高点 −17%</td><td>A 股年内 +23%</td></tr>
+        <tr><td>公告日表现</td><td class="num up">高开约 15%，收盘 +32%</td><td class="num down">高开约 10%，收盘 −2%</td><td class="num up">A +10% / H +24.5%</td></tr>
+        <tr><td>公告收盘 → 2025 年底</td><td class="num up">+26%（9 月高点 +87%）</td><td class="num down">−10.5%</td><td class="num down">A −4%</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>差别不在"故事好不好"，而在<strong>量级</strong>：三生的首付款占到市值的 28%，开盘那一刻市值只涨了首付的一半——<strong>你追进去，连确定到手的钱都还没付满</strong>；信达的首付只占 6%，开盘却涨到首付的 1.6 倍，等于提前把远期款也付了。再加上合同结构不同（三生买断、费用全归买方、款项不可退；信达要自己掏 40% 开发费），结局自然相反。</p>
+
+  <div class="card">
+    <h4 style="margin-top:0">单条利好可以跟的三条标准（创新药授权类）</h4>
+    <ul class="tick" style="margin-bottom:6px">
+      <li>首付款占公告前市值 <strong>20% 以上</strong>；</li>
+      <li>当天市值涨出来的钱<strong>没有超过</strong>首付款；</li>
+      <li>合同里<strong>买方承担后续海外试验费用</strong>（款项不可退）。</li>
+    </ul>
+    <p class="note" style="margin-bottom:0">三条同时满足，当天就能买；这是课堂示范刻度，不是统计规律。</p>
+  </div>
+
+  <h3>跟进去之后，什么时候走</h3>
+  <p>两个离场条件，先到哪个用哪个：</p>
+  <ol>
+    <li><strong>市值较公告前的增量，达到首付款的 3 倍</strong> → 走。三生对应约 26.7 港元，7/14 触发，较开盘 +69%。</li>
+    <li><strong>首付款已经确认进入利润表</strong> → 走。钱进表之后，就没有更多利好给你了。</li>
+  </ol>
+
+  <p>为什么这两个条件成立？因为这类行情的本质是<strong>一次性事件的重定价</strong>，不是主业的持续改善。三生后来 2026 年 3 月净利润是上一年的 4 倍（一次性款项进表），但股价比高点低三成——<strong>2026 上半年生物药销售 −19.3%，价格最终还是回到主业。</strong></p>
+
+  <div class="quote">
+    纯基本面投资，很难让你卖在舒服的位置；它帮你买在相对低位、卖在相对高位，剩下的交给量价和纪律。
+  </div>
+
+  <p class="note">讲师也承认这套方法的代价：按这张卡，2025 年 7 月你可能就走了，后面还有一段涨幅没吃到，但后面的回落你也躲开了。</p>
+</section>
+
+<section id="l2-types">
+  <div class="h2num">2.7</div>
+  <h2>不同类型的利好，各查哪一行</h2>
+  <p class="h2sub">同一张判断卡，换一组需要核查的项目。标题里的金额，离收款、收入和利润还隔着好几道门。</p>
+
+  <div class="tblwrap">
+    <table>
+      <thead><tr><th style="width:130px">利好类型</th><th>先查什么</th><th style="width:180px">验证日</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>业绩预增</strong></td>
+          <td>先看<strong>区间下限</strong>（40%—80% 就按 40% 算）；再看<strong>扣非利润</strong>；全年数字要<strong>减掉前三季度，拆出单四季度</strong>——很多"全年预增五成"其实是前三季度贡献的，Q4 已经在环比下滑</td>
+          <td>正式年报 / 季报</td>
+        </tr>
+        <tr>
+          <td><strong>重大合同 / 中标</strong></td>
+          <td>是<strong>框架协议还是正式合同</strong>？金额占上年收入多少？分几年履行？</td>
+          <td>后续财报的收入与合同负债</td>
+        </tr>
+        <tr>
+          <td><strong>回购 / 增持</strong></td>
+          <td>标题写的是"不超过多少亿"（上限），要看<strong>下限</strong>；用途是<strong>注销还是股权激励</strong>（注销才是真回报）；A 股集中竞价回购须在<strong>每月前三个交易日</strong>披露上月进展——说买 10 亿、三个月没动静，这本身就是信息</td>
+          <td>每月进展公告、计划到期日</td>
+        </tr>
+        <tr>
+          <td><strong>并购重组</strong></td>
+          <td>走到哪一步：<strong>预案、草案、股东会、交易所审核、证监会注册</strong>？发行股份还要看摊薄</td>
+          <td>草案披露、股东会、审核结果</td>
+        </tr>
+        <tr>
+          <td><strong>监管政策</strong></td>
+          <td>是<strong>征求意见稿还是正式文件</strong>？金额、时间表、执行部门是谁？</td>
+          <td>意见截止日、正式文件与细则</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>四条操作清单（背下来就能用）</h3>
+  <div class="grid g2">
+    <div class="mini"><div class="n">情形 1</div><h5>多变量改善</h5><p>至少两项有文件或数据支撑。分批评估，同时设好失效条件。</p></div>
+    <div class="mini"><div class="n">情形 2</div><h5>单条利好</h5><p>量市值增量与首付款的倍数，比较研报分歧，等验证点，不追高。</p></div>
+    <div class="mini"><div class="n">情形 3</div><h5>持股遇到利好</h5><p>第一反应不是加仓，而是<strong>写下检查日期和带数字的减仓条件</strong>。</p></div>
+    <div class="mini"><div class="n">情形 4</div><h5>监管草案</h5><p>区分草案与正式规则，跟踪回应与意见截止日，不要当天情绪化割肉。</p></div>
+  </div>
+
+  <div class="card">
+    <h4 style="margin-top:0">下单前三问</h4>
+    <p style="margin-bottom:0"><strong>何时兑现？原先信了多少？下次何时验证？</strong>——三个问题答不出，就不该下单。</p>
+  </div>
+
+  <div class="practice">
+    <div class="eyebrow">REVIEW TEMPLATE</div>
+    <p style="margin-bottom:8px"><strong>每天复盘，留一段能被检验的判断（150 字内填完五行）：</strong></p>
+    <p style="margin-bottom:10px;font-size:14px">事实：首付 5 亿美元，其余约 120 亿带条件。<br>
+    路径：现金先到，收入按履约分期。<br>
+    原预期：年内已涨 23%，首付占 A 市值约 1%，当日市值增量约 10 倍。<br>
+    验证日：10 月底三季报，看收入确认与合同负债。<br>
+    动作：空仓先等；持有——合同负债比年初增加 &gt;18 亿元则减。</p>
+    <p style="margin-bottom:0" class="note">评分四点：<strong>金额有条件、判断有基准、验证有日期、动作有数字。</strong></p>
+  </div>
+</section>
+
+<section id="l2-take">
+  <div class="h2num">2.8</div>
+  <h2>第二课结论：把"利好"翻译成三个问题</h2>
+  <p class="h2sub">所有案例最终都回到同一句话。</p>
+
+  <div class="formula">
+    <span class="lbl">THREE QUESTIONS BEFORE ANY GOOD NEWS</span>
+    <b>1.</b> 这笔钱是确定的，还是有条件的？<br>
+    <b>2.</b> 价格里原来装了多少期待？<br>
+    <b>3.</b> 下一次用什么、在哪一天验证？<br><br>
+    <span class="dim">答不出第三问，就等于没有判断，只有情绪。</span>
+  </div>
+
+  <ul class="tick">
+    <li><strong>公告日不是买点，是开始计时的那天。</strong></li>
+    <li><strong>持股遇到利好，第一反应是卖（减），不是买。</strong>这是反人性的，也是散户亏钱最多的地方。</li>
+    <li><strong>监管利空不要讲道理。</strong>市场不会因为你"这块业务占比不大"就原谅你——腾讯未成年人流水 1.5%，股价跌 54%。先减再说。</li>
+    <li><strong>单条利好的下意识反应应该是算两笔账：</strong>这笔钱占利润多少、占市值多少。</li>
+    <li><strong>耐心常常比勤奋更值钱。</strong>2022 年 11 月那种时刻不常有，其他时候等得起。</li>
+  </ul>
+</section>
+
+<!-- ================= 工具区 ================= -->
+<section id="toolkit">
+  <div class="h2num">TOOLKIT</div>
+  <h2>工具区：一张卡、五把尺、四条清单</h2>
+  <p class="h2sub">可以直接复制进备忘录，或整段喂给 AI 当提示词。</p>
+
+  <div class="card">
+    <h4 style="margin-top:0">提示词模板（可直接复制）</h4>
+    <p style="margin-bottom:0;font-family:var(--mono);font-size:13px;line-height:1.9;background:#f8f6f1;padding:14px 16px;border-radius:6px">
+      请按以下五栏分析这条消息：[粘贴新闻/公告]<br>
+      1 事实：确定金额、附带条件、生效时点<br>
+      2 路径：进入利润表的科目与节奏；对利率与风险补偿的影响<br>
+      3 原预期：公告前 3 个月与年初至今涨幅、当前估值、券商预测区间及机构日期、公司公开目标<br>
+      4 验证：下一次用哪个财报科目、哪一天检查<br>
+      5 动作：持有与空仓分别的条件，条件必须含具体数字<br>
+      另请回答：这个利润是不是线性外推？依据是什么？
+    </p>
+  </div>
+
+  <h3>自检清单（勾选会被保存）</h3>
+  <ul class="checklist" id="checklist">
+    <li><label><input type="checkbox"><span>我把目标价拆成了 EPS × 估值倍数，并分别找过证据</span></label></li>
+    <li><label><input type="checkbox"><span>我看过经营现金流，而不只是净利润</span></label></li>
+    <li><label><input type="checkbox"><span>我确认这条消息动的是分子，还是分母（没有重复计算）</span></label></li>
+    <li><label><input type="checkbox"><span>我写下了"确定到手的金额"和"带条件的金额"，并分开计</span></label></li>
+    <li><label><input type="checkbox"><span>我用五把尺子量过预期差，特别是首付款 ÷ 市值</span></label></li>
+    <li><label><input type="checkbox"><span>我查过合同负债的变化，判断钱有没有变成利润</span></label></li>
+    <li><label><input type="checkbox"><span>我写下了具体的验证日与要看的科目</span></label></li>
+    <li><label><input type="checkbox"><span>我的减仓条件里有一个查得到的数字，而不是"感觉不对就减"</span></label></li>
+    <li><label><input type="checkbox"><span>我问过自己：它过去三个月涨了多少？</span></label></li>
+    <li><label><input type="checkbox"><span>我没有把这个季度的利润线性外推到未来</span></label></li>
+  </ul>
+</section>
+
+<!-- ================= 术语 ================= -->
+<section id="dictionary">
+  <div class="h2num">GLOSSARY</div>
+  <h2>术语表</h2>
+  <p class="h2sub">两课里反复出现、且容易被含糊带过的概念。</p>
+
+  <div class="tblwrap">
+    <table>
+      <thead><tr><th style="width:130px">术语</th><th>一句话解释</th><th>本课出现处</th></tr></thead>
+      <tbody>
+        <tr><td><strong>EPS</strong></td><td>每股收益，归母净利润 ÷ 股本。目标价 = EPS × 估值倍数。</td><td>茅台 41.8 元</td></tr>
+        <tr><td><strong>P/E</strong></td><td>估值倍数，愿意为每一元年盈利付多少钱。倍数扩张本身就可能是上涨的全部来源。</td><td>62 → 72 倍</td></tr>
+        <tr><td><strong>折现率</strong></td><td>把未来现金折回今天的比率，等于无风险利率 + 资金成本 + 风险补偿。</td><td>5% / 8% 的例子</td></tr>
+        <tr><td><strong>风险补偿</strong></td><td>因为不确定而多要求的回报。它下降，分母变小，股价上涨。</td><td>国家队护盘、监管转暖</td></tr>
+        <tr><td><strong>自由现金流</strong></td><td>经营现金流扣除维持与扩张所需的资本开支后，真正可自由支配的钱。</td><td>小店 −30 元</td></tr>
+        <tr><td><strong>合同负债</strong></td><td>钱已收、活儿没干完，先记负债，按履约进度转收入。<strong>它是利润的蓄水池。</strong></td><td>恒瑞 1.6 → 39.7 亿</td></tr>
+        <tr><td><strong>存贷双高</strong></td><td>账上现金多、同时借款也多，常见的现金科目造假信号。</td><td>第一课财务风险</td></tr>
+        <tr><td><strong>翻台率</strong></td><td>一张桌子一天接待几轮客人。餐饮业最核心的单店效率指标。</td><td>海底捞 3.8 → 3.54</td></tr>
+        <tr><td><strong>同店销售</strong></td><td>只算开业满一定时间的门店，剔除新开店的增量，用来看真实经营质量。</td><td>海底捞 9.73 → 8.74 万</td></tr>
+        <tr><td><strong>预期差</strong></td><td>事实与"已被价格反映的预期"之间的差。定价定的是这个差，不是事实本身。</td><td>第二课全篇</td></tr>
+        <tr><td><strong>里程碑付款</strong></td><td>创新药授权中，按研发/注册/销售节点分期支付的款项，每一段都要单独兑现。</td><td>恒瑞 120 亿美元</td></tr>
+        <tr><td><strong>征求意见稿</strong></td><td>监管草案，尚未生效。与正式规则要分开定价，跟踪回应与意见截止日。</td><td>2023/12 游戏草案</td></tr>
+        <tr><td><strong>调整后利润</strong></td><td>剔除股权激励、投资损益等后的利润，跨期比较更干净。</td><td>腾讯连续四季下滑</td></tr>
+        <tr><td><strong>线性外推</strong></td><td>把单季/单年的好业绩按比例推演到未来。对靠存货涨价、靠一次性收入的生意尤其危险。</td><td>海底捞门店、存储模组</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ================= 后续 ================= -->
+<section id="next">
+  <div class="h2num">UP NEXT</div>
+  <h2>后续课程与更新</h2>
+  <p class="h2sub">这一页会随课程继续补齐，结构与编号保持不变。</p>
+
+  <div class="card">
+    <h4 style="margin-top:0">第三课预告</h4>
+    <p style="margin-bottom:0"><strong>增长和通胀怎样影响不同行业的利润。</strong>承接第一课的分母逻辑：同一个宏观变量，为什么对上游、中游、下游是相反的；利润在产业链上如何重新分配。</p>
+  </div>
+
+  <div class="grid g3">
+    <div class="mini"><div class="n">结构</div><h5>一课一节</h5><p>每课固定四段：核心问题 → 案例拆解 → 方法提炼 → 课后练习。</p></div>
+    <div class="mini"><div class="n">口径</div><h5>数字以课件为准</h5><p>讲师口述与课件不一致时，取课件；行情数据标注截止日。</p></div>
+    <div class="mini"><div class="n">用法</div><h5>先读结论，再回案例</h5><p>每节末尾都有"本课结论"，复习时从那里开始最快。</p></div>
+  </div>
+
+  <footer>
+    <p><strong>《投资的艺术》第一阶段 · 视频课笔记（第 1—2 课）</strong></p>
+    <p>内容依据课程录音整理，案例数字与图表口径取自第二课课件（行情截至 2026/11/19）；第一课数字为讲师课堂口述，部分为约数。文中所有百分比门槛（20%、3 倍、10 倍等）均为课堂示范刻度，用于方法演练，不代表统计规律。</p>
+    <p>本页仅为学习笔记，不构成任何投资建议。市场有风险，决策请独立判断。</p>
+  </footer>
+</section>
+
+</div><!-- /wrap -->
+</main>
+
+<script>
+(function(){
+  // 进度条
+  var bar = document.querySelector('#progress i');
+  function onScroll(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    var p = max > 0 ? (h.scrollTop || document.body.scrollTop) / max : 0;
+    bar.style.width = (p * 100).toFixed(1) + '%';
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  // 目录高亮
+  var links = Array.prototype.slice.call(document.querySelectorAll('#nav a'));
+  var map = {};
+  links.forEach(function(a){
+    var id = a.getAttribute('href').slice(1);
+    var el = document.getElementById(id);
+    if (el) map[id] = a;
+  });
+  var obs = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if (!en.isIntersecting) return;
+      var a = map[en.target.id];
+      if (!a) return;
+      links.forEach(function(x){ x.classList.remove('on'); });
+      a.classList.add('on');
+    });
+  }, {rootMargin:'-15% 0px -70% 0px', threshold:0});
+  Object.keys(map).forEach(function(id){
+    var el = document.getElementById(id);
+    if (el) obs.observe(el);
+  });
+
+  // 移动端目录
+  var btn = document.getElementById('menuBtn');
+  var side = document.getElementById('sidebar');
+  btn.addEventListener('click', function(){ side.classList.toggle('open'); });
+  links.forEach(function(a){
+    a.addEventListener('click', function(){
+      if (window.innerWidth <= 1020) side.classList.remove('open');
+    });
+  });
+
+  // 清单保存
+  var boxes = document.querySelectorAll('#checklist input[type=checkbox]');
+  var KEY = 'tzdy-checklist-v1';
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch(e){ saved = {}; }
+  boxes.forEach(function(b, i){
+    if (saved[i]) b.checked = true;
+    b.addEventListener('change', function(){
+      saved[i] = b.checked;
+      try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch(e){}
+    });
+  });
+})();
+</script>
+</body>
+</html>
